@@ -1,23 +1,17 @@
+"""Statistiques descriptives utilisées pour l'analyse des taux d'occupation."""
+
 from math import sqrt
 
-def moyenneL (liste):
-    moyenne = 0
-    for i in liste :
-        moyenne +=1
-    moyenne = moyenne/len(liste)
-    return moyenne
+
+def moyenneL(liste):
+    """Moyenne arithmétique d'une liste de nombres."""
+    if not liste:
+        raise ValueError("la liste est vide")
+    return sum(liste) / len(liste)
 
 
 def ecarType(liste):
-    moyenne = 0
-    ecartT = 0
-    
-    for i in liste :
-        moyenne +=1
-        moyenne = moyenne/len(liste)
-        
-    for x in liste :
-        ecartT += (x - moyenne)**2
-        ecartT /= len(liste)
-        ecartT = sqrt(ecartT)
-    return ecartT
+    """Écart type (population) d'une liste de nombres."""
+    moyenne = moyenneL(liste)
+    variance = sum((x - moyenne) ** 2 for x in liste) / len(liste)
+    return sqrt(variance)
